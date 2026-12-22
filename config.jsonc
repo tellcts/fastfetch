@@ -1,0 +1,301 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "auto",
+    "source": "",
+    "color": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": "",
+      "6": "",
+      "7": "",
+      "8": "",
+      "9": ""
+    },
+    "width": null,
+    "height": null,
+    "padding": {
+      "top": 0,
+      "left": 0,
+      "right": 4
+    },
+    "printRemaining": true,
+    "preserveAspectRatio": false,
+    "recache": false,
+    "position": "left",
+    "chafa": {
+      "fgOnly": false,
+      "symbols": "block+border+space-wide-inverted"
+    }
+  },
+  "display": {
+    "stat": false,
+    "pipe": false,
+    "showErrors": false,
+    "disableLinewrap": true,
+    "hideCursor": false,
+    "separator": ": ",
+    "color": {
+      "keys": "",
+      "title": "",
+      "output": "",
+      "separator": ""
+    },
+    "brightColor": true,
+    "duration": {
+      "abbreviation": false,
+      "spaceBeforeUnit": "default"
+    },
+    "size": {
+      "maxPrefix": "YB",
+      "binaryPrefix": "iec",
+      "ndigits": 2,
+      "spaceBeforeUnit": "default"
+    },
+    "temp": {
+      "unit": "D",
+      "ndigits": 1,
+      "color": {
+        "green": "32",
+        "yellow": "93",
+        "red": "91"
+      },
+      "spaceBeforeUnit": "default"
+    },
+    "percent": {
+      "type": [
+        "num",
+        "num-color"
+      ],
+      "ndigits": 0,
+      "color": {
+        "green": "32",
+        "yellow": "93",
+        "red": "91"
+      },
+      "spaceBeforeUnit": "default",
+      "width": 0
+    },
+    "bar": {
+      "char": {
+        "elapsed": "■",
+        "total": "-"
+      },
+      "border": {
+        "left": "[ ",
+        "right": " ]",
+        "leftElapsed": "",
+        "rightElapsed": ""
+      },
+      "color": {
+        "elapsed": "auto",
+        "total": "97",
+        "border": "97"
+      },
+      "width": 10
+    },
+    "fraction": {
+      "ndigits": 2
+    },
+    "noBuffer": false,
+    "key": {
+      "width": 0,
+      "type": "string",
+      "paddingLeft": 0
+    },
+    "freq": {
+      "ndigits": 2,
+      "spaceBeforeUnit": "default"
+    },
+    "constants": [
+      // Right side of grouped rows: divider, blank area, outer border,
+      // then move the cursor back so module values overwrite the blank area.
+      "\u001b[90m│                                                           │\u001b[59D\u001b[39m",
+      // Group borders share the same 76-column width as each row.
+      "\u001b[90m╭─ \u001b[32mLinux \u001b[90m──────────────────────────────────────────────────────────────────╮\u001b[39m",
+      "\u001b[90m╭─ \u001b[36mHardware \u001b[90m───────────────────────────────────────────────────────────────╮\u001b[39m",
+      "\u001b[90m╭─ \u001b[33mDesktop \u001b[90m────────────────────────────────────────────────────────────────╮\u001b[39m",
+      "\u001b[90m╰──────────────────────────────────────────────────────────────────────────╯\u001b[39m"
+    ]
+  },
+  "general": {
+    "thread": true,
+    "processingTimeout": 5000,
+    "detectVersion": true,
+    "playerName": "",
+    "dsForceDrm": false
+  },
+  "modules": [
+    // Linux group: OS, Kernel, Uptime, Pkgs, Shell
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$2}"
+    },
+    {
+      "type": "os",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#32}{icon} OS{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{name} {version} · {arch}"
+    },
+    {
+      "type": "kernel",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#32}{icon} Kernel{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{sysname} {release}"
+    },
+    {
+      "type": "uptime",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#32}{icon} Uptime{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{?days}{days} Days · {?}{?hours}{hours} Hours · {?}{?minutes}{minutes} Mins{?}"
+    },
+    {
+      "type": "packages",
+      "keyIcon": "󰏖",
+      "key": "{#90}│\u001b[s {#32}{icon} Pkgs{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{?dpkg}{dpkg} (dpkg){?}{?snap}{?dpkg} · {?}{snap} (snap){?}",
+      "disabled": [
+        "choco"
+      ],
+      "combined": false
+    },
+    {
+      "type": "shell",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#32}{icon} Shell{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{pretty-name}{?version} {version}{?}"
+    },
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$5}"
+    },
+    // Hardware group: CPU, GPU, Mem, Disk, Swap, Host
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$3}"
+    },
+    {
+      "type": "cpu",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#36}{icon} CPU{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{name} · {cores-logical} Threads · {freq-max}",
+      "temp": false,
+      "showPeCoreCount": false
+    },
+    {
+      "type": "gpu",
+      "keyIcon": "󰾲",
+      "key": "{#90}│\u001b[s {#36}{icon} GPU{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{name}{?type} · [{#32}{type}{#}]{?}",
+      "driverSpecific": false,
+      "detectionMethod": "pci",
+      "temp": false,
+      "hideType": "none",
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      }
+    },
+    {
+      "type": "memory",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#36}{icon} Mem{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{used} / {total} ({percentage})",
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      }
+    },
+    {
+      "type": "disk",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#36}{icon} Disk{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}Mount ({#32}{mountpoint}{#}) · {size-used} / {size-total} ({size-percentage}) · {filesystem}",
+      "showRegular": true,
+      "showExternal": true,
+      "showHidden": false,
+      "showSubvolumes": false,
+      "showReadOnly": true,
+      "showUnknown": false,
+      "folders": "",
+      "hideFolders": "/efi:/boot:/boot/*",
+      "hideFS": "",
+      "useAvailable": false,
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      }
+    },
+    {
+      "type": "swap",
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      },
+      "keyIcon": "󰓡",
+      "key": "{#90}│\u001b[s {#36}{icon} Swap{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{used} / {total} ({percentage})",
+      "separate": false
+    },
+    {
+      "type": "host",
+      "keyIcon": "󰌢",
+      "key": "{#90}│\u001b[s {#36}{icon} Host{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{name}"
+    },
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$5}"
+    },
+    // Desktop group: WM, DE, Disp
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$4}"
+    },
+    {
+      "type": "wm",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#33}{icon} WM{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{pretty-name}{?version} {version}{?}",
+      "detectPlugin": false
+    },
+    {
+      "type": "de",
+      "keyIcon": "",
+      "key": "{#90}│\u001b[s {#33}{icon} DE{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{pretty-name}{?version} {version}{?}",
+      "slowVersionDetection": false
+    },
+    {
+      "type": "display",
+      "keyIcon": "󰍹",
+      "key": "{#90}│\u001b[s {#33}{icon} Disp{#90}\u001b[u\u001b[14C\u001b[s",
+      "format": "\u001b[u{$1}{width}x{height} · {refresh-rate} Hz · {inch} Inches",
+      "compactType": "none",
+      "preciseRefreshRate": false,
+      "order": null
+    },
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{$5}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "key": " ",
+      "format": "{#38;5;1}⬤   {#38;5;2}⬤   {#38;5;3}⬤   {#38;5;4}⬤   {#38;5;5}⬤   {#38;5;6}⬤   {#38;5;7}⬤   {#38;5;8}⬤{#}"
+    }
+  ]
+}
