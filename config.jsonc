@@ -23,7 +23,7 @@
     },
     "printRemaining": true,
     "preserveAspectRatio": false,
-    "recache": false,
+    "cache": true,
     "position": "left",
     "chafa": {
       "fgOnly": false,
@@ -124,8 +124,7 @@
     "thread": true,
     "processingTimeout": 5000,
     "detectVersion": true,
-    "playerName": "",
-    "dsForceDrm": false
+    "playerName": ""
   },
   "modules": [
     // Windows group: OS, Kernel, Uptime, Pkgs, Shell
