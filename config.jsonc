@@ -114,7 +114,7 @@
       // then move the cursor back so module values overwrite the blank area.
       "\u001b[90m│                                                           │\u001b[59D\u001b[39m",
       // Group borders share the same 76-column width as each row.
-      "\u001b[90m╭─ \u001b[32mLinux \u001b[90m──────────────────────────────────────────────────────────────────╮\u001b[39m",
+      "\u001b[90m╭─ \u001b[32mWindows \u001b[90m────────────────────────────────────────────────────────────────╮\u001b[39m",
       "\u001b[90m╭─ \u001b[36mHardware \u001b[90m───────────────────────────────────────────────────────────────╮\u001b[39m",
       "\u001b[90m╭─ \u001b[33mDesktop \u001b[90m────────────────────────────────────────────────────────────────╮\u001b[39m",
       "\u001b[90m╰──────────────────────────────────────────────────────────────────────────╯\u001b[39m"
@@ -128,7 +128,7 @@
     "dsForceDrm": false
   },
   "modules": [
-    // Linux group: OS, Kernel, Uptime, Pkgs, Shell
+    // Windows group: OS, Kernel, Uptime, Pkgs, Shell
     {
       "type": "custom",
       "key": " ",
@@ -136,7 +136,7 @@
     },
     {
       "type": "os",
-      "keyIcon": "",
+      "keyIcon": "",
       "key": "{#90}│\u001b[s {#32}{icon} OS{#90}\u001b[u\u001b[14C\u001b[s",
       "format": "\u001b[u{$1}{name} {version} · {arch}"
     },

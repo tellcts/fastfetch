@@ -6,7 +6,7 @@ A Fastfetch configuration for Kubuntu and KDE, featuring rounded grouped panels,
 
 ## Features
 
-- Three rounded groups: `Linux`, `Hardware`, and `Desktop`
+- Three rounded groups: `Windows`, `Hardware`, and `Desktop`
 - Custom formatting for system, hardware, and desktop information
 - Fixed 76-column layout, recommended for terminals at least 120 columns wide
 - An 8-color terminal gradient palette
