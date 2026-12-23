@@ -152,16 +152,6 @@
       "format": "\u001b[u{$1}{?days}{days} Days · {?}{?hours}{hours} Hours · {?}{?minutes}{minutes} Mins{?}"
     },
     {
-      "type": "packages",
-      "keyIcon": "󰏖",
-      "key": "{#90}│\u001b[s {#32}{icon} Pkgs{#90}\u001b[u\u001b[14C\u001b[s",
-      "format": "\u001b[u{$1}{?dpkg}{dpkg} (dpkg){?}{?snap}{?dpkg} · {?}{snap} (snap){?}",
-      "disabled": [
-        "choco"
-      ],
-      "combined": false
-    },
-    {
       "type": "shell",
       "keyIcon": "",
       "key": "{#90}│\u001b[s {#32}{icon} Shell{#90}\u001b[u\u001b[14C\u001b[s",
